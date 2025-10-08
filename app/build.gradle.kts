@@ -3,13 +3,13 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-//    alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.kotlin.ksp)
     alias(libs.plugins.hilt.android)
+    alias(libs.plugins.androidx.navigation)
 }
 
 android {
-    namespace = "app.movie_descovery_app"
+    namespace = "app.movie_discovery_app"
     compileSdk = 36
 
     // Create a properties object to read from local.properties
@@ -61,6 +61,9 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
 
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
+
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
 
@@ -69,6 +72,8 @@ dependencies {
     // Converters
     implementation(libs.converter.gson) // For Gson
     implementation(libs.converter.moshi) // For Moshi
+    // Moshi
+    implementation(libs.moshi.kotlin)
     // OkHttp
     implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
@@ -91,6 +96,10 @@ dependencies {
 
     //lottie
     implementation(libs.lottie)
+
+    //sp
+    implementation(libs.sdp.android)
+    implementation(libs.ssp.android)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
