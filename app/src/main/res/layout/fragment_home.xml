@@ -88,6 +88,10 @@
                 <include
                     android:id="@+id/topRatedCategory"
                     layout="@layout/item_category_home" />
+
+                <include
+                    android:id="@+id/upcomingCategory"
+                    layout="@layout/item_category_home" />
             </LinearLayout>
         </ScrollView>
 

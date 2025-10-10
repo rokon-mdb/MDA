@@ -48,7 +48,21 @@ class ApiRepository @Inject constructor(
             val response = api.getTopRatedMovie(page = page)
             Resource.Success(response)
         } catch (e: Exception) {
-            Log.e("trending_tag", "getTrendingMovies: Error: ${e.message}")
+            Log.e("trending_tag", "getTopRatedMovies: Error: ${e.message}")
+
+            Resource.Error(
+                message = e.message ?: "An unknown error occurred"
+            )
+        }
+    }
+
+    // Get Upcoming movies from api========================
+    suspend fun getUpcomingMovies(page: Int): Resource<MovieList> {
+        return try {
+            val response = api.getUpcomingMovie(page = page)
+            Resource.Success(response)
+        } catch (e: Exception) {
+            Log.e("trending_tag", "getUpcomingMovies: Error: ${e.message}")
 
             Resource.Error(
                 message = e.message ?: "An unknown error occurred"

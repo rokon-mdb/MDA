@@ -40,6 +40,10 @@ class ApiViewModel @Inject constructor(
     private val _topRatedMovieResp = MutableStateFlow<MovieList?>(null)
     val topRatedMovieResp: StateFlow<MovieList?> get() = _topRatedMovieResp
 
+    // Popular Movie Api Response==================================================================
+    private val _upcomingMovieResp = MutableStateFlow<MovieList?>(null)
+    val upcomingMovieResp: StateFlow<MovieList?> get() = _upcomingMovieResp
+
     // Search Movie Api Response==================================================================
     private val _searchMovieResp = MutableStateFlow<MovieList?>(null)
     val searchMovieResp: StateFlow<MovieList?> get() = _searchMovieResp
@@ -118,6 +122,31 @@ class ApiViewModel @Inject constructor(
 
                 is Resource.Success -> {
                     _topRatedMovieResp.value = resource.data
+                }
+
+                else -> {}
+            }
+
+        } catch (e: Exception) {
+            Log.e("API_TAG", "getTopRatedMovies: api call error: $e")
+        }
+    }
+
+    // Upcoming Movie Api Call==================================================================
+    fun getUpcomingMovies(page: Int) = viewModelScope.launch(Dispatchers.IO) {
+        try {
+            when (val resource = repository.getTopRatedMovies(page)) {
+
+                is Resource.Error -> {
+                    _errorMsg.value = resource.message
+                }
+
+                is Resource.Loading -> {
+                    _loading.value = true
+                }
+
+                is Resource.Success -> {
+                    _upcomingMovieResp.value = resource.data
                 }
 
                 else -> {}

@@ -50,6 +50,7 @@ class MainActivity : AppCompatActivity() {
                     // Popular Movie Api Call
                     apiViewModel.getPopularMovies(1)
                     apiViewModel.getTopRatedMovies(1)
+                    apiViewModel.getUpcomingMovies(1)
 
                     break
                 }

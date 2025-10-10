@@ -7,10 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
-import android.widget.ImageButton
-import android.widget.ImageView
 import androidx.fragment.app.DialogFragment
-import app.movie_discovery_app.R
 import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.databinding.DialogFullScreenImageBinding
 import com.bumptech.glide.Glide

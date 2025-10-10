@@ -5,7 +5,6 @@ import app.movie_discovery_app.data.model.MovieDetails
 import app.movie_discovery_app.data.model.MovieImageList
 import app.movie_discovery_app.data.model.MovieList
 import retrofit2.http.GET
-import retrofit2.http.Header
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -28,6 +27,13 @@ interface ApiService {
     // Top Rated Movie Api Call==================================================================
     @GET(ApiEndPoints.TOP_RATED_MOVIES)
     suspend fun getTopRatedMovie(
+        @Query("api_key") apiKey: String = BuildConfig.API_KEY,
+        @Query("page") page: Int,
+    ): MovieList
+
+    // Upcoming Movie Api Call==================================================================
+    @GET(ApiEndPoints.UPCOMING_MOVIES)
+    suspend fun getUpcomingMovie(
         @Query("api_key") apiKey: String = BuildConfig.API_KEY,
         @Query("page") page: Int,
     ): MovieList

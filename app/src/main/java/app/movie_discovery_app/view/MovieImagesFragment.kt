@@ -5,7 +5,6 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -15,11 +14,9 @@ import app.movie_discovery_app.R
 import app.movie_discovery_app.adapter.MoviesImagesAdapter
 import app.movie_discovery_app.data.model.MovieImageList
 import app.movie_discovery_app.databinding.FragmentMovieImagesBinding
-import app.movie_discovery_app.databinding.FragmentSplashScreenBinding
 import app.movie_discovery_app.utils.FullScreenImageDialog
 import app.movie_discovery_app.viewmodel.ApiViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import kotlin.getValue
@@ -78,11 +75,6 @@ class MovieImagesFragment : Fragment() {
         apiViewModel.getMovieImages(movieId)
 
         collectMovieImageData()
-    }
-
-    override fun onResume() {
-        super.onResume()
-
     }
 
     override fun onDestroy() {

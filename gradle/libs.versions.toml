@@ -5,7 +5,6 @@ glide = "5.0.5"
 hiltAndroid = "2.57.2"
 kotlin = "2.2.20"
 ksp = "2.2.10-2.0.2"
-#ksp = "2.0.21-1.0.27"
 coreKtx = "1.17.0"
 hilt = "2.57.2"
 junit = "4.13.2"
@@ -25,7 +24,6 @@ photoview = "2.3.0"
 retrofit = "3.0.0"
 roomVersion = "2.8.2"
 sdpAndroid = "1.1.1"
-symbolProcessingApi = "2.2.10-2.0.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -58,7 +56,6 @@ androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navi
 androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation" }
 sdp-android = { module = "com.intuit.sdp:sdp-android", version.ref = "sdpAndroid" }
 ssp-android = { module = "com.intuit.ssp:ssp-android", version.ref = "sdpAndroid" }
-symbol-processing-api = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "symbolProcessingApi" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -66,6 +63,3 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 androidx-navigation = { id = "androidx.navigation.safeargs.kotlin", version.ref = "navigation" }
-#androidx-navigation = { id = "androidx.navigation:navigation-safe-args-gradle-plugin", version.ref = "navigation" }
-kotlin-kapt = { id = "kotlin-kapt" }
-

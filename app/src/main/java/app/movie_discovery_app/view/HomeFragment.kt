@@ -52,18 +52,23 @@ class HomeFragment : Fragment() {
     private var favoritePage = 1
     private var topRatedPage = 1
     private var topRatedTotalPage = 1
+
+    private var upcomingPage = 1
+    private var upcomingTotalPage = 1
     private var autoScrolling = true
 
     private val bannerItems: MutableList<BannerItem> = mutableListOf()
     private val trendingItems: MutableList<Movie> = mutableListOf()
     private val popularItems: MutableList<Movie> = mutableListOf()
     private val topRatedItems: MutableList<Movie> = mutableListOf()
+    private val upcomingItems: MutableList<Movie> = mutableListOf()
     private val favoriteItems: MutableList<MovieEntity> = mutableListOf()
 //    private val tvItems: MutableList<Movie> = mutableListOf()
     private val bannerAdapter: BannerAdapter = BannerAdapter(this::onBannerClick)
     private val trendingAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
     private val popularAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
     private val topRatedAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
+    private val upcomingAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
     private val favoriteAdapter: FavoriteMoviesAdapter = FavoriteMoviesAdapter(this::onMovieClick)
 //    private val tvAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
 
@@ -165,6 +170,7 @@ class HomeFragment : Fragment() {
         binding.popularCategory.rvCategoryMovie.adapter = popularAdapter
         binding.favoriteCategory.rvCategoryMovie.adapter = favoriteAdapter
         binding.topRatedCategory.rvCategoryMovie.adapter = topRatedAdapter
+        binding.upcomingCategory.rvCategoryMovie.adapter = upcomingAdapter
 
         initScrollListener()
     }
@@ -172,6 +178,8 @@ class HomeFragment : Fragment() {
     private fun initScrollListener() {
         var isTrendingScrolling = false
         var isPopularScrolling = false
+        var isTopRatedScrolling = false
+        var isUpcomingScrolling = false
 
         binding.trendingCategory.rvCategoryMovie.apply {
             val rvLayoutManager = layoutManager as LinearLayoutManager
@@ -245,24 +253,53 @@ class HomeFragment : Fragment() {
                 RecyclerView.OnScrollListener() {
                 override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
                     super.onScrollStateChanged(recyclerView, newState)
-                    isPopularScrolling = newState == RecyclerView.SCROLL_STATE_DRAGGING ||
+                    isTopRatedScrolling = newState == RecyclerView.SCROLL_STATE_DRAGGING ||
                             newState == RecyclerView.SCROLL_STATE_SETTLING
                 }
 
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                     super.onScrolled(recyclerView, dx, dy)
 
-                    if (dx > 0 && isPopularScrolling) { // Scroll down and user is scrolling
+                    if (dx > 0 && isTopRatedScrolling) { // Scroll down and user is scrolling
                         val totalItemCount = rvLayoutManager.itemCount
                         val lastVisibleItemPosition = rvLayoutManager.findLastVisibleItemPosition()
 
                         // Load more items when the last visible item is near the end
                         if (lastVisibleItemPosition >= totalItemCount - 6) { // 6 items from right
-                            isPopularScrolling = false
+                            isTopRatedScrolling = false
                             topRatedPage += 1
                             if (topRatedPage <= topRatedTotalPage)
                                 apiViewModel.getTopRatedMovies(topRatedPage)
-                            Log.d("pagination_tag", "Loading more data, top rated page: $popularPage")
+                        }
+                    }
+                }
+            })
+        }
+
+        binding.upcomingCategory.rvCategoryMovie.apply {
+            val rvLayoutManager = layoutManager as LinearLayoutManager
+
+            addOnScrollListener(object :
+                RecyclerView.OnScrollListener() {
+                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                    super.onScrollStateChanged(recyclerView, newState)
+                    isUpcomingScrolling = newState == RecyclerView.SCROLL_STATE_DRAGGING ||
+                            newState == RecyclerView.SCROLL_STATE_SETTLING
+                }
+
+                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    super.onScrolled(recyclerView, dx, dy)
+
+                    if (dx > 0 && isUpcomingScrolling) { // Scroll down and user is scrolling
+                        val totalItemCount = rvLayoutManager.itemCount
+                        val lastVisibleItemPosition = rvLayoutManager.findLastVisibleItemPosition()
+
+                        // Load more items when the last visible item is near the end
+                        if (lastVisibleItemPosition >= totalItemCount - 6) { // 6 items from right
+                            isUpcomingScrolling = false
+                            upcomingPage += 1
+                            if (upcomingPage <= upcomingTotalPage)
+                                apiViewModel.getUpcomingMovies(upcomingPage)
                         }
                     }
                 }
@@ -312,11 +349,25 @@ class HomeFragment : Fragment() {
                         .filterNotNull()
                         .collect { movieList ->
                             movieList.results?.let {
-                                Log.i("API_TAG", "getPopularMovies: api call: $it")
+                                Log.i("API_TAG", "topRatedMovieResp: api call: $it")
                                 topRatedTotalPage = movieList.total_pages ?: 0
                                 if (topRatedPage == 1) topRatedItems.clear()
                                 topRatedItems.addAll(it)
                                 updateTopRatedMovies()
+                            }
+                        }
+                }
+                // Upcoming Movie Api Data Collect
+                launch {
+                    apiViewModel.upcomingMovieResp
+                        .filterNotNull()
+                        .collect { movieList ->
+                            movieList.results?.let {
+                                Log.i("API_TAG", "upcomingMovieResp: api call: $it")
+                                upcomingTotalPage = movieList.total_pages ?: 0
+                                if (upcomingPage == 1) upcomingItems.clear()
+                                upcomingItems.addAll(it)
+                                updateUpcomingMovies()
                             }
                         }
                 }
@@ -452,6 +503,16 @@ class HomeFragment : Fragment() {
                 rvCategoryMovie.visibility = View.VISIBLE
             }
         }
+
+        binding.upcomingCategory.apply {
+            if (upcomingItems.isEmpty()) {
+                noItemFound.visibility = View.VISIBLE
+                rvCategoryMovie.visibility = View.GONE
+            } else {
+                noItemFound.visibility = View.GONE
+                rvCategoryMovie.visibility = View.VISIBLE
+            }
+        }
     }
 
     private fun updatePopularMovies() {
@@ -463,6 +524,12 @@ class HomeFragment : Fragment() {
     private fun updateTopRatedMovies() {
         checkEmptyList()
         topRatedAdapter.submitList(topRatedItems)
+        binding.progressBar.visibility = View.GONE
+    }
+
+    private fun updateUpcomingMovies() {
+        checkEmptyList()
+        upcomingAdapter.submitList(upcomingItems)
         binding.progressBar.visibility = View.GONE
     }
 
