@@ -101,6 +101,9 @@ dependencies {
     implementation(libs.sdp.android)
     implementation(libs.ssp.android)
 
+    //photo view
+    implementation(libs.photoview)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

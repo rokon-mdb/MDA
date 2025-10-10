@@ -20,5 +20,6 @@ object ApiEndPoints {
     const val MOVIE_DETAILS = "movie/{movie_id}"
     const val MOVIE_IMAGES = "movie/{movie_id}/images"
     const val POPULAR_MOVIES = "movie/popular"
+    const val TOP_RATED_MOVIES = "movie/top_rated"
 
 }

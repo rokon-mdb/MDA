@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.movie_discovery_app.data.model.MovieDetails
+import app.movie_discovery_app.data.model.MovieImageList
 import app.movie_discovery_app.data.model.MovieList
 import app.movie_discovery_app.data.repository.ApiRepository
 import app.movie_discovery_app.data.source.network.Resource
@@ -35,6 +36,10 @@ class ApiViewModel @Inject constructor(
     private val _popularMovieResp = MutableStateFlow<MovieList?>(null)
     val popularMovieResp: StateFlow<MovieList?> get() = _popularMovieResp
 
+    // Popular Movie Api Response==================================================================
+    private val _topRatedMovieResp = MutableStateFlow<MovieList?>(null)
+    val topRatedMovieResp: StateFlow<MovieList?> get() = _topRatedMovieResp
+
     // Search Movie Api Response==================================================================
     private val _searchMovieResp = MutableStateFlow<MovieList?>(null)
     val searchMovieResp: StateFlow<MovieList?> get() = _searchMovieResp
@@ -42,6 +47,10 @@ class ApiViewModel @Inject constructor(
     // Movie Details Api Response==================================================================
     private val _movieDetailsResp = MutableStateFlow<MovieDetails?>(null)
     val movieDetailsResp: StateFlow<MovieDetails?> get() = _movieDetailsResp
+
+    // Movie Images Api Response==================================================================
+    private val _movieImagesResp = MutableStateFlow<MovieImageList?>(null)
+    val movieImagesResp: StateFlow<MovieImageList?> get() = _movieImagesResp
 
     // Trending Movie Api Call==================================================================
     fun getTrendingMovies(page: Int) = viewModelScope.launch(Dispatchers.IO) {
@@ -94,6 +103,31 @@ class ApiViewModel @Inject constructor(
         }
     }
 
+    // Top Rated Movie Api Call==================================================================
+    fun getTopRatedMovies(page: Int) = viewModelScope.launch(Dispatchers.IO) {
+        try {
+            when (val resource = repository.getTopRatedMovies(page)) {
+
+                is Resource.Error -> {
+                    _errorMsg.value = resource.message
+                }
+
+                is Resource.Loading -> {
+                    _loading.value = true
+                }
+
+                is Resource.Success -> {
+                    _topRatedMovieResp.value = resource.data
+                }
+
+                else -> {}
+            }
+
+        } catch (e: Exception) {
+            Log.e("API_TAG", "getTopRatedMovies: api call error: $e")
+        }
+    }
+
     // Search Movie Api Call==================================================================
     fun searchMovies(query: String, page: Int) = viewModelScope.launch(Dispatchers.IO) {
         try {
@@ -138,6 +172,31 @@ class ApiViewModel @Inject constructor(
                     _movieDetailsResp.value = resource.data
 
                     Log.i("API_TAG", "getMovieDetails: api call, vm: ${resource.data}")
+                }
+
+                else -> {}
+            }
+
+        } catch (e: Exception) {
+            Log.e("API_TAG", "getMovieDetails: api call error: $e")
+        }
+    }
+
+    // Movie Details Api Call==================================================================
+    fun getMovieImages(movieId: Int) = viewModelScope.launch(Dispatchers.IO) {
+        try {
+            when (val resource = repository.getMovieImages(movieId)) {
+
+                is Resource.Error -> {
+                    _errorMsg.value = resource.message
+                }
+
+                is Resource.Loading -> {
+                    _loading.value = true
+                }
+
+                is Resource.Success -> {
+                    _movieImagesResp.value = resource.data
                 }
 
                 else -> {}

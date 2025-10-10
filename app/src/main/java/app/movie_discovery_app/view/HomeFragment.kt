@@ -7,12 +7,10 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AbsListView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -20,6 +18,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
+import app.movie_discovery_app.MainActivity
 import app.movie_discovery_app.R
 import app.movie_discovery_app.adapter.BannerAdapter
 import app.movie_discovery_app.adapter.FavoriteMoviesAdapter
@@ -27,7 +26,6 @@ import app.movie_discovery_app.adapter.MoviesAdapter
 import app.movie_discovery_app.data.model.BannerItem
 import app.movie_discovery_app.data.model.Movie
 import app.movie_discovery_app.data.model.MovieEntity
-import app.movie_discovery_app.data.model.MovieList
 import app.movie_discovery_app.databinding.FragmentHomeBinding
 import app.movie_discovery_app.viewmodel.ApiViewModel
 import app.movie_discovery_app.viewmodel.LocalViewModel
@@ -52,19 +50,22 @@ class HomeFragment : Fragment() {
     private var popularPage = 1
     private var popularTotalPage = 1
     private var favoritePage = 1
-    private var tvPage = 1
+    private var topRatedPage = 1
+    private var topRatedTotalPage = 1
     private var autoScrolling = true
 
     private val bannerItems: MutableList<BannerItem> = mutableListOf()
     private val trendingItems: MutableList<Movie> = mutableListOf()
     private val popularItems: MutableList<Movie> = mutableListOf()
+    private val topRatedItems: MutableList<Movie> = mutableListOf()
     private val favoriteItems: MutableList<MovieEntity> = mutableListOf()
-    private val tvItems: MutableList<Movie> = mutableListOf()
+//    private val tvItems: MutableList<Movie> = mutableListOf()
     private val bannerAdapter: BannerAdapter = BannerAdapter(this::onBannerClick)
     private val trendingAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
     private val popularAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
+    private val topRatedAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
     private val favoriteAdapter: FavoriteMoviesAdapter = FavoriteMoviesAdapter(this::onMovieClick)
-    private val tvAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
+//    private val tvAdapter: MoviesAdapter = MoviesAdapter(this::onMovieClick)
 
     // Banner onClick listener
     private fun onBannerClick(bannerItem: BannerItem) {
@@ -130,6 +131,8 @@ class HomeFragment : Fragment() {
 
         // Auto-slide functionality
         setupAutoSlide()
+
+        (requireActivity() as MainActivity).changeBackground(resources.getColor(R.color.purple_500, null))
     }
 
     private fun inItView() {
@@ -151,7 +154,7 @@ class HomeFragment : Fragment() {
         binding.trendingCategory.categoryName.text = resources.getString(R.string.trending)
         binding.popularCategory.categoryName.text = resources.getString(R.string.popular)
         binding.favoriteCategory.categoryName.text = resources.getString(R.string.favorite)
-        binding.tvCategory.categoryName.text = resources.getString(R.string.tv)
+        binding.topRatedCategory.categoryName.text = resources.getString(R.string.top_rated)
 
         binding.progressBar.visibility = View.VISIBLE
     }
@@ -161,7 +164,7 @@ class HomeFragment : Fragment() {
         binding.trendingCategory.rvCategoryMovie.adapter = trendingAdapter
         binding.popularCategory.rvCategoryMovie.adapter = popularAdapter
         binding.favoriteCategory.rvCategoryMovie.adapter = favoriteAdapter
-        binding.tvCategory.rvCategoryMovie.adapter = tvAdapter
+        binding.topRatedCategory.rvCategoryMovie.adapter = topRatedAdapter
 
         initScrollListener()
     }
@@ -234,12 +237,44 @@ class HomeFragment : Fragment() {
                 }
             })
         }
+
+        binding.topRatedCategory.rvCategoryMovie.apply {
+            val rvLayoutManager = layoutManager as LinearLayoutManager
+
+            addOnScrollListener(object :
+                RecyclerView.OnScrollListener() {
+                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                    super.onScrollStateChanged(recyclerView, newState)
+                    isPopularScrolling = newState == RecyclerView.SCROLL_STATE_DRAGGING ||
+                            newState == RecyclerView.SCROLL_STATE_SETTLING
+                }
+
+                override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                    super.onScrolled(recyclerView, dx, dy)
+
+                    if (dx > 0 && isPopularScrolling) { // Scroll down and user is scrolling
+                        val totalItemCount = rvLayoutManager.itemCount
+                        val lastVisibleItemPosition = rvLayoutManager.findLastVisibleItemPosition()
+
+                        // Load more items when the last visible item is near the end
+                        if (lastVisibleItemPosition >= totalItemCount - 6) { // 6 items from right
+                            isPopularScrolling = false
+                            topRatedPage += 1
+                            if (topRatedPage <= topRatedTotalPage)
+                                apiViewModel.getTopRatedMovies(topRatedPage)
+                            Log.d("pagination_tag", "Loading more data, top rated page: $popularPage")
+                        }
+                    }
+                }
+            })
+        }
     }
 
     // Collect Movie Data
     private fun collectMovieData() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                // Trending Movie Api Data Collect
                 launch {
                     apiViewModel.trendingMovieResp
                         .filterNotNull()
@@ -249,8 +284,7 @@ class HomeFragment : Fragment() {
                                 if (trendingPage == 1) trendingItems.clear()
 
                                 trendingItems.addAll(it)
-                                tvItems.addAll(it)
-                                updateMovies()
+                                updateTrendingMovies()
 
                                 // Update Banner Items
                                 if (trendingPage == 1)
@@ -258,6 +292,7 @@ class HomeFragment : Fragment() {
                             }
                         }
                 }
+                // Popular Movie Api Data Collect
                 launch {
                     apiViewModel.popularMovieResp
                         .filterNotNull()
@@ -271,6 +306,21 @@ class HomeFragment : Fragment() {
                             }
                         }
                 }
+                // Top Rated Movie Api Data Collect
+                launch {
+                    apiViewModel.topRatedMovieResp
+                        .filterNotNull()
+                        .collect { movieList ->
+                            movieList.results?.let {
+                                Log.i("API_TAG", "getPopularMovies: api call: $it")
+                                topRatedTotalPage = movieList.total_pages ?: 0
+                                if (topRatedPage == 1) topRatedItems.clear()
+                                topRatedItems.addAll(it)
+                                updateTopRatedMovies()
+                            }
+                        }
+                }
+                // Favorite Movie Data Collect from Database
                 launch {
                     localViewModel.favoriteMovieList
                         .filterNotNull()
@@ -356,11 +406,9 @@ class HomeFragment : Fragment() {
     }
 
 
-    private fun updateMovies() {
+    private fun updateTrendingMovies() {
         checkEmptyList()
         trendingAdapter.submitList(trendingItems)
-        tvAdapter.submitList(tvItems)
-
         binding.progressBar.visibility = View.GONE
     }
 
@@ -395,8 +443,8 @@ class HomeFragment : Fragment() {
             }
         }
 
-        binding.tvCategory.apply {
-            if (tvItems.isEmpty()) {
+        binding.topRatedCategory.apply {
+            if (topRatedItems.isEmpty()) {
                 noItemFound.visibility = View.VISIBLE
                 rvCategoryMovie.visibility = View.GONE
             } else {
@@ -407,28 +455,20 @@ class HomeFragment : Fragment() {
     }
 
     private fun updatePopularMovies() {
-        if (popularItems.isEmpty()) {
-            binding.popularCategory.noItemFound.visibility = View.VISIBLE
-            binding.popularCategory.rvCategoryMovie.visibility = View.GONE
-        } else {
-            binding.popularCategory.noItemFound.visibility = View.GONE
-            binding.popularCategory.rvCategoryMovie.visibility = View.VISIBLE
-        }
+        checkEmptyList()
         popularAdapter.submitList(popularItems)
+        binding.progressBar.visibility = View.GONE
+    }
 
+    private fun updateTopRatedMovies() {
+        checkEmptyList()
+        topRatedAdapter.submitList(topRatedItems)
         binding.progressBar.visibility = View.GONE
     }
 
     private fun updateFavoriteMovies() {
-        if (favoriteItems.isEmpty()) {
-            binding.favoriteCategory.noItemFound.visibility = View.VISIBLE
-            binding.favoriteCategory.rvCategoryMovie.visibility = View.GONE
-        } else {
-            binding.favoriteCategory.noItemFound.visibility = View.GONE
-            binding.favoriteCategory.rvCategoryMovie.visibility = View.VISIBLE
-        }
+        checkEmptyList()
         favoriteAdapter.submitList(favoriteItems)
-
         binding.progressBar.visibility = View.GONE
     }
 

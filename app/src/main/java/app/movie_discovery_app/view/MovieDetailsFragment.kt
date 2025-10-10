@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import androidx.core.net.toUri
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
+import app.movie_discovery_app.MainActivity
 import app.movie_discovery_app.data.model.MovieEntity
 import app.movie_discovery_app.utils.Utils
 import app.movie_discovery_app.viewmodel.LocalViewModel
@@ -40,6 +41,7 @@ class MovieDetailsFragment : Fragment(), View.OnClickListener {
     private val apiViewModel: ApiViewModel by viewModels()
     private val localViewModel: LocalViewModel by activityViewModels()
     private var movieId: Int = 0
+    private var movieTitle: String = ""
     private var favoriteFlag = false
     private var websiteUrl: String? = null
     private var movieDetailsData: MovieDetails? = null
@@ -81,6 +83,17 @@ class MovieDetailsFragment : Fragment(), View.OnClickListener {
         binding.progressBar.visibility = View.VISIBLE
     }
 
+    override fun onResume() {
+        super.onResume()
+
+        (requireActivity() as MainActivity).changeBackground(
+            resources.getColor(
+                R.color.black,
+                null
+            )
+        )
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         _binding = null
@@ -91,6 +104,7 @@ class MovieDetailsFragment : Fragment(), View.OnClickListener {
         binding.detailsLayout.backButton.setOnClickListener(this)
         binding.detailsLayout.favoriteButton.setOnClickListener(this)
         binding.detailsLayout.movieHomePage.setOnClickListener(this)
+        binding.detailsLayout.moreImages.setOnClickListener(this)
     }
 
     // Collect viewModel data ==================================================================
@@ -102,7 +116,7 @@ class MovieDetailsFragment : Fragment(), View.OnClickListener {
                     apiViewModel.movieDetailsResp
                         .filterNotNull()
                         .collect { movieDetails ->
-                            this@MovieDetailsFragment.movieDetailsData = movieDetails
+                            movieDetailsData = movieDetails
                             updateMovieDetails(movieDetails)
                         }
                 }
@@ -134,11 +148,12 @@ class MovieDetailsFragment : Fragment(), View.OnClickListener {
         var temp = ""
 
         binding.detailsLayout.apply {
+            this@MovieDetailsFragment.movieTitle = movieDetails.original_title ?: ""
             movieTitle.text = movieDetails.title
             originalTitle.text = movieDetails.original_title
             overview.text = movieDetails.overview
             releaseDate.text = movieDetails.release_date
-            language.text = movieDetails.original_language
+            language.text = Utils.getCountryName(movieDetails.original_language ?: "")
 
             // make a good formation of large revenue number==============
             temp = if (movieDetails.revenue != null) {
@@ -153,7 +168,7 @@ class MovieDetailsFragment : Fragment(), View.OnClickListener {
 
             // show movie rating=======================
             movieRating.text = movieDetails.vote_average.toString()
-            temp = "${String.format("%.1f", movieDetails.vote_average)}/10"
+            temp = "${String.format("%.1f", movieDetails.vote_average)} / 10"
             voteAverage.text = temp
 
             voteCount.text = movieDetails.vote_count.toString()
@@ -222,6 +237,15 @@ class MovieDetailsFragment : Fragment(), View.OnClickListener {
                 } else {
                     Utils.showShortToast(requireContext(), "Website not available")
                 }
+            }
+
+            binding.detailsLayout.moreImages -> {
+                findNavController().navigate(
+                    R.id.action_movieDetailsFragment_to_movieImagesFragment,
+                    Bundle().apply {
+                        putInt(getString(R.string.movieId), movieId)
+                        putString(getString(R.string.movieTitle), movieTitle)
+                    })
             }
 
         }

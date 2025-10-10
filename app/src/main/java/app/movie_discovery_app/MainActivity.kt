@@ -1,18 +1,16 @@
 package app.movie_discovery_app
 
 import android.os.Bundle
-import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import app.movie_discovery_app.connectivity.NetworkConnection
 import app.movie_discovery_app.databinding.ActivityMainBinding
 import app.movie_discovery_app.viewmodel.ApiViewModel
-import app.movie_discovery_app.viewmodel.LocalViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -51,6 +49,7 @@ class MainActivity : AppCompatActivity() {
                     apiViewModel.getTrendingMovies(1)
                     // Popular Movie Api Call
                     apiViewModel.getPopularMovies(1)
+                    apiViewModel.getTopRatedMovies(1)
 
                     break
                 }
@@ -59,6 +58,10 @@ class MainActivity : AppCompatActivity() {
                 delay(delayTime)
             }
         }
+    }
+
+    public fun changeBackground(color: Int) {
+        binding.main.setBackgroundColor(color)
     }
 
 }

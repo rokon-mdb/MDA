@@ -15,6 +15,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import app.movie_discovery_app.MainActivity
 import app.movie_discovery_app.R
 import app.movie_discovery_app.adapter.MoviesAdapter
 import app.movie_discovery_app.adapter.SearchMoviesAdapter
@@ -83,6 +84,9 @@ class SearchFragment : Fragment() {
 
         // set search list adapter
         binding.rvSearchMovieList.adapter = searchAdapter
+        binding.btnBack.setOnClickListener {
+            findNavController().popBackStack()
+        }
 
         // set on text change============
         setSearchQuery()
@@ -92,7 +96,7 @@ class SearchFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-
+        (requireActivity() as MainActivity).changeBackground(resources.getColor(R.color.purple_500, null))
     }
 
     override fun onDestroyView() {

@@ -15,7 +15,7 @@
         <!-- Backdrop Image with Overlay -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="300dp">
+            android:layout_height="@dimen/_220sdp">
 
             <ImageView
                 android:id="@+id/backdropImage"
@@ -53,6 +53,19 @@
                 android:contentDescription="@string/back"
                 android:src="@drawable/ic_heart"
                 app:tint="@color/gray" />
+
+            <TextView
+                android:id="@+id/moreImages"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/_12sdp"
+                android:layout_gravity="end|bottom"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:background="@drawable/bg_title"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_11ssp"
+                android:textStyle="bold"
+                android:text="@string/see_more_images" />
 
         </FrameLayout>
 

@@ -54,6 +54,30 @@
             android:name="@string/movieId"
             android:defaultValue="0"
             app:argType="integer" />
+        <action
+            android:id="@+id/action_movieDetailsFragment_to_movieImagesFragment"
+            app:destination="@id/movieImagesFragment">
+
+            <argument
+                android:name="@string/movieId"
+                app:argType="integer" />
+            <argument
+                android:name="@string/movieTitle"
+                app:argType="string" />
+        </action>
+    </fragment>
+    <fragment
+        android:id="@+id/movieImagesFragment"
+        android:name="app.movie_discovery_app.view.MovieImagesFragment"
+        android:label="fragment_movie_images"
+        tools:layout="@layout/fragment_movie_images">
+        <argument
+            android:name="@string/movieId"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="@string/movieTitle"
+            app:argType="string" />
     </fragment>
 
 </navigation>

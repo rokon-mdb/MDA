@@ -74,6 +74,7 @@
                 android:maxLines="1"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
                 tools:text="@string/en" />
 
             <!-- Rating -->

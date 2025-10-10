@@ -2,6 +2,7 @@ package app.movie_discovery_app.data.repository
 
 import android.util.Log
 import app.movie_discovery_app.data.model.MovieDetails
+import app.movie_discovery_app.data.model.MovieImageList
 import app.movie_discovery_app.data.model.MovieList
 import app.movie_discovery_app.data.source.network.ApiService
 import app.movie_discovery_app.data.source.network.Resource
@@ -41,6 +42,20 @@ class ApiRepository @Inject constructor(
         }
     }
 
+    // Get popular movies from api========================
+    suspend fun getTopRatedMovies(page: Int): Resource<MovieList> {
+        return try {
+            val response = api.getTopRatedMovie(page = page)
+            Resource.Success(response)
+        } catch (e: Exception) {
+            Log.e("trending_tag", "getTrendingMovies: Error: ${e.message}")
+
+            Resource.Error(
+                message = e.message ?: "An unknown error occurred"
+            )
+        }
+    }
+
     // Search movies from api========================
     suspend fun searchMovies(query: String, page: Int): Resource<MovieList> {
         return (if (query.isBlank()) {
@@ -63,6 +78,24 @@ class ApiRepository @Inject constructor(
             Log.i("details_tag", "getMovieDetails: id: $movieId")
 
             val response = api.getMovieDetails(movieId = movieId)
+            Log.i("details_tag", "getMovieDetails: id: get: ${response.id}")
+
+            Resource.Success(response)
+        } catch (e: Exception) {
+            Log.e("details_tag", "getMovieDetails: Error: ${e.message}")
+
+            Resource.Error(
+                message = e.message ?: "An unknown error occurred"
+            )
+        }
+    }
+
+    // Get movie details from api========================
+    suspend fun getMovieImages(movieId: Int): Resource<MovieImageList> {
+        return try {
+            Log.i("details_tag", "getMovieDetails: id: $movieId")
+
+            val response = api.getMovieImages(movieId = movieId)
             Log.i("details_tag", "getMovieDetails: id: get: ${response.id}")
 
             Resource.Success(response)

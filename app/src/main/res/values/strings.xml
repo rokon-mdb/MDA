@@ -8,6 +8,7 @@
     <string name="trending">Trending</string>
     <string name="popular">Popular</string>
     <string name="favorite">Favorite</string>
+    <string name="top_rated">Top Rated</string>
     <string name="tv">Tv</string>
 
     <string name="back">back</string>
@@ -17,6 +18,7 @@
     <string name="movie_backdrop">Movie backdrop</string>
 
     <string name="movieId">MovieID</string>
+    <string name="movieTitle">MovieTitle</string>
     <string name="movie_not_found">Movie Not found</string>
     <string name="click_here"><u>click here</u></string>
     <string name="to_visite_movie_website">To Visite Movie Website</string>
@@ -27,5 +29,11 @@
     <string name="title">Title</string>
     <string name="releasedata">ReleaseData</string>
     <string name="no_internet">No Internet Connection</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="see_more_images"><![CDATA[See More Images >>]]></string>
+    <string name="poster">Poster</string>
+    <string name="logo">Logo</string>
+    <string name="close">Close</string>
 
 </resources>
