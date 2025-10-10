@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import app.movie_discovery_app.R
 import app.movie_discovery_app.data.model.BannerItem
 import app.movie_discovery_app.data.model.Movie
+import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.databinding.ItemMovieBinding
 import com.bumptech.glide.Glide
 
@@ -23,11 +24,12 @@ class MoviesAdapter(
         fun bind(item: Movie) {
 
             Glide.with(itemView.context)
-                .load("https://image.tmdb.org/t/p/w500"+item.poster_path)
+                .load(ApiEndPoints.IMAGE_BASE_URL + item.poster_path)
                 .into(itemViewBinding.movieImage)
 
             itemViewBinding.movieTitle.text = item.title
 
+            // onClick Listener=============
             itemView.setOnClickListener {
                 onMovieClick(item)
             }

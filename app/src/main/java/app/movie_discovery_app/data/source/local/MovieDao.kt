@@ -11,21 +11,23 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface MovieDao {
 
+    // get favorite movies from database========================
     @Query("SELECT * FROM movieEntity ORDER BY updated_at DESC")
     fun getFavoriteMovies(): Flow<List<MovieEntity>>
 
+    // insert favorite movie into database========================
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMovies(movieEntity: MovieEntity)//: Long
 
-    @Delete
-    suspend fun deleteUser(movieEntity: MovieEntity)
-
+    // delete all favorite movie from database========================
     @Query("DELETE FROM movieEntity")
-    suspend fun deleteAllUsers()
+    suspend fun deleteAllMovies()
 
+    // get favorite movie by movie_id from database========================
     @Query("SELECT * FROM movieEntity WHERE id = :id")
     suspend fun getMovieById(id: Int): MovieEntity
 
+    // delete favorite movie by movie_id from database========================
     @Query("DELETE FROM movieEntity WHERE id = :id")
     suspend fun deleteMovieById(id: Int)//: Int
 

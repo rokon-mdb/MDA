@@ -1,5 +1,8 @@
 package app.movie_discovery_app.data.model
 
+import com.squareup.moshi.JsonClass
+
+@JsonClass(generateAdapter = true)
 data class MovieDetails(
     val adult: Boolean? = false,
     val backdrop_path: String? = "",
@@ -29,6 +32,7 @@ data class MovieDetails(
     val vote_count: Int? = 0
 ){
 
+    @JsonClass(generateAdapter = true)
     data class BelongsToCollection(
         val backdrop_path: String? = "",
         val id: Int? = 0,
@@ -36,23 +40,27 @@ data class MovieDetails(
         val poster_path: String? = ""
     )
 
+    @JsonClass(generateAdapter = true)
     data class Genre(
         val id: Int? = 0,
         val name: String? = ""
     )
 
+    @JsonClass(generateAdapter = true)
     data class ProductionCompany(
         val id: Int? = 0,
         val logo_path: String? = "",
         val name: String? = "",
         val origin_country: String? = ""
     )
-    
+
+    @JsonClass(generateAdapter = true)
     data class ProductionCountry(
         val iso_3166_1: String? = "",
         val name: String? = ""
     )
 
+    @JsonClass(generateAdapter = true)
     data class SpokenLanguage(
         val english_name: String? = "",
         val iso_639_1: String? = "",

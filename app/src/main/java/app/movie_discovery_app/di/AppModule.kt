@@ -1,7 +1,12 @@
 package app.movie_discovery_app.di
 
+import android.content.Context
+import androidx.room.Room
 import app.movie_discovery_app.BuildConfig
 import app.movie_discovery_app.data.repository.ApiRepository
+import app.movie_discovery_app.data.repository.LocalRepository
+import app.movie_discovery_app.data.source.local.MovieDao
+import app.movie_discovery_app.data.source.local.MovieDataBase
 import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.data.source.network.ApiService
 import com.google.gson.Gson
@@ -11,6 +16,7 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import okhttp3.Cache
 import okhttp3.ConnectionPool
@@ -29,10 +35,12 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object AppModule {
 
+    // Moshi Converter==========================
     val moshi: Moshi = Moshi.Builder()
         .add(KotlinJsonAdapterFactory())
         .build()
 
+    // Remote API Service Builder==========================
     @Provides
     @Singleton
     fun provideApi(okHttpClient: OkHttpClient): ApiService =
@@ -45,6 +53,7 @@ object AppModule {
             .build()
             .create(ApiService::class.java)
 
+    // Provide OkHttpClient==========================
     @Provides
     @Singleton
     fun provideOkHttpClient(): OkHttpClient {
@@ -54,13 +63,13 @@ object AppModule {
         val writeTimeout = 60L   // 60 seconds for write timeout.
         val readTimeout = 60L    // 60 seconds for read timeout.
 
-        // Logging Interceptor
+        // Logging Interceptor=============================
         val loggingInterceptor = HttpLoggingInterceptor().apply {
             level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY
             else HttpLoggingInterceptor.Level.NONE
         }
 
-        // Header Interceptor
+        // Header Interceptor===============================
         val headerInterceptor = Interceptor { chain ->
             val request = chain.request().newBuilder()
                 .addHeader("Cache-Control", "no-cache")
@@ -106,7 +115,7 @@ object AppModule {
         val cacheSize = 10L * 1024 * 1024 // 10 MB
         val cache = Cache(cacheDir, cacheSize)
 
-        // Build OkHttpClient
+        // Build OkHttpClient ==============================
         return OkHttpClient.Builder()
             .addInterceptor(retryInterceptor)  // Add retry logic
             .connectTimeout(connectTimeout, TimeUnit.SECONDS)
@@ -123,12 +132,52 @@ object AppModule {
     }
 
 
+    // Provide Gson Builder==========================
     @Provides
     @Singleton
     fun provideGson(): Gson = GsonBuilder().create()
 
-    // Generic function to provide repositories and remove redundant code
-    private inline fun <reified T : Any> provideRepository(api: ApiService): T = T::class.java.getConstructor(ApiService::class.java).newInstance(api)
-    @Provides @Singleton
-    fun provideApiRepository(api: ApiService) = provideRepository<ApiRepository>(api)
+    // Generic function to provide repositories and remove redundant code============
+    private inline fun <reified T : Any> provideRemoteRepository(api: ApiService): T =
+        T::class.java.getConstructor(ApiService::class.java).newInstance(api)
+
+    // Remote Repository Provider==========================================
+    @Provides
+    @Singleton
+    fun provideApiRepository(api: ApiService) = provideRemoteRepository<ApiRepository>(api)
+
+
+    /********************==========================*******************
+    *  Local Repository Access===================
+    * */
+
+    @Provides
+    @Singleton
+    fun provideDatabase(    // Local Room Database Provider====================
+        @ApplicationContext context: Context
+    ): MovieDataBase {
+        return Room.databaseBuilder(
+            context,
+            MovieDataBase::class.java,
+            "app_database.db"
+        ).build()
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideMovieDao(database: MovieDataBase): MovieDao {  // Local Dao Provider====================
+        return database.movieDao()
+    }
+
+    // Local Repository Provider Generic Class==========================================
+    private inline fun <reified T : Any> provideLocalRepository(dao: MovieDao): T =
+        T::class.java.getConstructor(
+            MovieDao::class.java
+        ).newInstance(dao)
+
+    // Local Repository Provider==========================================
+    @Provides
+    @Singleton
+    fun provideLocalRepository(dao: MovieDao) = provideLocalRepository<LocalRepository>(dao)
 }

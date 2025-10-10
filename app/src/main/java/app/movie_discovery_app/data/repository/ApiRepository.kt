@@ -13,6 +13,7 @@ class ApiRepository @Inject constructor(
     private val api: ApiService
 ) {
 
+    // Get trending movies from api========================
     suspend fun getTrendingMovies(page: Int): Resource<MovieList> {
         return try {
             val response = api.getTrendingMovies(page = page)
@@ -26,6 +27,7 @@ class ApiRepository @Inject constructor(
         }
     }
 
+    // Get popular movies from api========================
     suspend fun getPopularMovies(page: Int): Resource<MovieList> {
         return try {
             val response = api.getPopularMovies(page = page)
@@ -39,6 +41,7 @@ class ApiRepository @Inject constructor(
         }
     }
 
+    // Search movies from api========================
     suspend fun searchMovies(query: String, page: Int): Resource<MovieList> {
         return (if (query.isBlank()) {
             Resource.Error("Search query cannot be empty")
@@ -54,13 +57,20 @@ class ApiRepository @Inject constructor(
         }) as Resource<MovieList>
     }
 
+    // Get movie details from api========================
     suspend fun getMovieDetails(movieId: Int): Resource<MovieDetails> {
         return try {
+            Log.i("details_tag", "getMovieDetails: id: $movieId")
+
             val response = api.getMovieDetails(movieId = movieId)
+            Log.i("details_tag", "getMovieDetails: id: get: ${response.id}")
+
             Resource.Success(response)
         } catch (e: Exception) {
+            Log.e("details_tag", "getMovieDetails: Error: ${e.message}")
+
             Resource.Error(
-                message = e.message ?: "Search failed"
+                message = e.message ?: "An unknown error occurred"
             )
         }
     }

@@ -68,7 +68,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Filter Chips -->
-        <com.google.android.material.chip.ChipGroup
+        <!--<com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroup"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -110,8 +110,9 @@
                 app:chipBackgroundColor="@color/chip_selector"
                 app:chipIcon="@drawable/ic_arrow_back" />
 
-        </com.google.android.material.chip.ChipGroup>
+        </com.google.android.material.chip.ChipGroup>-->
 
+        <!-- Search Result List -->
         <androidx.recyclerview.widget.RecyclerView
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -129,7 +130,7 @@
         android:id="@+id/tvNotFound"
         android:layout_gravity="center"
         android:visibility="gone"
-        android:text="@string/not_found"/>
+        android:text="@string/no_item_found"/>
 
     <!-- Loading State -->
     <ProgressBar

@@ -27,18 +27,23 @@ class ApiViewModel @Inject constructor(
     val errorMsg: StateFlow<String?>
         get() = _errorMsg
 
+    // Trending Movie Api Response==================================================================
     private val _trendingMovieResp = MutableStateFlow<MovieList?>(null)
     val trendingMovieResp: StateFlow<MovieList?> get() = _trendingMovieResp
 
+    // Popular Movie Api Response==================================================================
     private val _popularMovieResp = MutableStateFlow<MovieList?>(null)
     val popularMovieResp: StateFlow<MovieList?> get() = _popularMovieResp
 
+    // Search Movie Api Response==================================================================
     private val _searchMovieResp = MutableStateFlow<MovieList?>(null)
     val searchMovieResp: StateFlow<MovieList?> get() = _searchMovieResp
 
+    // Movie Details Api Response==================================================================
     private val _movieDetailsResp = MutableStateFlow<MovieDetails?>(null)
     val movieDetailsResp: StateFlow<MovieDetails?> get() = _movieDetailsResp
 
+    // Trending Movie Api Call==================================================================
     fun getTrendingMovies(page: Int) = viewModelScope.launch(Dispatchers.IO) {
         try {
             when (val resource = repository.getTrendingMovies(page)) {
@@ -54,13 +59,15 @@ class ApiViewModel @Inject constructor(
                 is Resource.Success -> {
                     _trendingMovieResp.value = resource.data
                 }
-            }
 
+                else -> {}
+            }
         } catch (e: Exception) {
             Log.e("API_TAG", "getTrendingMovies: api call error: $e")
         }
     }
 
+    // Popular Movie Api Call==================================================================
     fun getPopularMovies(page: Int) = viewModelScope.launch(Dispatchers.IO) {
         try {
             when (val resource = repository.getPopularMovies(page)) {
@@ -76,8 +83,10 @@ class ApiViewModel @Inject constructor(
                 is Resource.Success -> {
                     _popularMovieResp.value = resource.data
 
-                    Log.e("API_TAG", "getTrendingMovies: api call, vm: ${resource.data}")
+                    Log.i("API_TAG", "getTrendingMovies: api call, vm: ${resource.data}")
                 }
+
+                else -> {}
             }
 
         } catch (e: Exception) {
@@ -85,6 +94,7 @@ class ApiViewModel @Inject constructor(
         }
     }
 
+    // Search Movie Api Call==================================================================
     fun searchMovies(query: String, page: Int) = viewModelScope.launch(Dispatchers.IO) {
         try {
             when (val resource = repository.searchMovies(query, page)) {
@@ -100,8 +110,10 @@ class ApiViewModel @Inject constructor(
                 is Resource.Success -> {
                     _searchMovieResp.value = resource.data
 
-                    Log.e("API_TAG", "searchMovies: api call, vm: ${resource.data}")
+                    Log.i("API_TAG", "searchMovies: api call, vm: ${resource.data}")
                 }
+
+                else -> {}
             }
 
         } catch (e: Exception) {
@@ -109,6 +121,7 @@ class ApiViewModel @Inject constructor(
         }
     }
 
+    // Movie Details Api Call==================================================================
     fun getMovieDetails(movieId: Int) = viewModelScope.launch(Dispatchers.IO) {
         try {
             when (val resource = repository.getMovieDetails(movieId)) {
@@ -124,8 +137,10 @@ class ApiViewModel @Inject constructor(
                 is Resource.Success -> {
                     _movieDetailsResp.value = resource.data
 
-                    Log.e("API_TAG", "getMovieDetails: api call, vm: ${resource.data}")
+                    Log.i("API_TAG", "getMovieDetails: api call, vm: ${resource.data}")
                 }
+
+                else -> {}
             }
 
         } catch (e: Exception) {

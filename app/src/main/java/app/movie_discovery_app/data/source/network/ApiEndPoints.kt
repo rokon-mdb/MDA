@@ -13,6 +13,7 @@ package app.movie_discovery_app.data.source.network
 object ApiEndPoints {
 
     const val BASE_URL = "https://api.themoviedb.org/3/"
+    const val IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500"
 
     const val TRENDING_MOVIES = "trending/movie/day"
     const val SEARCH_MOVIES = "search/movie"

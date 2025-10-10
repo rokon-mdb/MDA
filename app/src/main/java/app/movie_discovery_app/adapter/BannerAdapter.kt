@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import app.movie_discovery_app.data.model.BannerItem
+import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.databinding.ItemBannerBinding
 import com.bumptech.glide.Glide
 
@@ -14,15 +15,17 @@ class BannerAdapter(
 
     private val items = mutableListOf<BannerItem>()
 
-    inner class BannerViewHolder(val itemViewBinding: ItemBannerBinding) : RecyclerView.ViewHolder(itemViewBinding.root) {
+    inner class BannerViewHolder(val itemViewBinding: ItemBannerBinding) :
+        RecyclerView.ViewHolder(itemViewBinding.root) {
         fun bind(item: BannerItem) {
             // Load image using Glide, Coil, or Picasso
             Glide.with(itemView.context)
-                .load("https://image.tmdb.org/t/p/w500"+item.imageUrl)
+                .load(ApiEndPoints.IMAGE_BASE_URL + item.imageUrl)
                 .into(itemViewBinding.bannerImage)
 
             itemViewBinding.bannerTitle.text = item.title
 
+            // onClick Listener=============
             itemView.setOnClickListener {
                 onBannerClick(item)
             }

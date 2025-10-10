@@ -1,0 +1,61 @@
+package app.movie_discovery_app.adapter
+
+import android.annotation.SuppressLint
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import app.movie_discovery_app.R
+import app.movie_discovery_app.data.model.BannerItem
+import app.movie_discovery_app.data.model.Movie
+import app.movie_discovery_app.data.model.MovieEntity
+import app.movie_discovery_app.data.source.network.ApiEndPoints
+import app.movie_discovery_app.databinding.ItemMovieBinding
+import com.bumptech.glide.Glide
+
+class FavoriteMoviesAdapter(
+    private val onMovieClick: (MovieEntity) -> Unit = {}
+) : RecyclerView.Adapter<FavoriteMoviesAdapter.MovieViewHolder>() {
+
+    private val items = mutableListOf<MovieEntity>()
+
+    inner class MovieViewHolder(val itemViewBinding: ItemMovieBinding) : RecyclerView.ViewHolder(itemViewBinding.root) {
+        fun bind(item: MovieEntity) {
+
+            Glide.with(itemView.context)
+                .load(ApiEndPoints.IMAGE_BASE_URL + item.poster_path)
+                .into(itemViewBinding.movieImage)
+
+            itemViewBinding.movieTitle.text = item.title
+
+            // onClick Listener=============
+            itemView.setOnClickListener {
+                onMovieClick(item)
+            }
+        }
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MovieViewHolder {
+        val binding = ItemMovieBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
+        return MovieViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: MovieViewHolder, position: Int) {
+        holder.bind(items[position])
+    }
+
+    override fun getItemCount(): Int = items.size
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun submitList(newItems: List<MovieEntity>) {
+        items.clear()
+        items.addAll(newItems)
+        notifyDataSetChanged()
+    }
+}

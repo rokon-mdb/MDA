@@ -7,15 +7,18 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.viewModels
 import app.movie_discovery_app.databinding.ActivityMainBinding
 import app.movie_discovery_app.viewmodel.ApiViewModel
+import app.movie_discovery_app.viewmodel.LocalViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity(), View.OnClickListener {
     private lateinit var binding: ActivityMainBinding
-    private val apiViewModel: ApiViewModel by viewModels()
 
+    private val apiViewModel: ApiViewModel by viewModels()
+    private val localViewModel: LocalViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,28 +32,15 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
             insets
         }
 
-        /*apiViewModel.getTrendingMovies(trendingPage)
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.leaderboardResp.collect { movieList ->
-                    // Update UI
-                    movieList?.let {
-                        bindMovies(it)
-                    }
-                }
-            }
-        }*/
-//        binding.tvTrending.setOnClickListener(this)
+        // call the home page api for early loading================================
+        // Trending Movie Api Call
+        apiViewModel.getTrendingMovies(1)
+        // Popular Movie Api Call
+        apiViewModel.getPopularMovies(1)
     }
 
     override fun onClick(v: View?) {
         when(v){
-            /*
-            binding.tvTrending ->{
-                apiViewModel.getTrendingMovies(1)
-            }
-            */
             else -> {}
         }
     }

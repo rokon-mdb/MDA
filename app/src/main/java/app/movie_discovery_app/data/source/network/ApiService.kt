@@ -4,34 +4,39 @@ import app.movie_discovery_app.BuildConfig
 import app.movie_discovery_app.data.model.MovieDetails
 import app.movie_discovery_app.data.model.MovieList
 import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ApiService {
 
+    // Trending Movie Api Call==================================================================
     @GET(ApiEndPoints.TRENDING_MOVIES)
     suspend fun getTrendingMovies(
         @Query("api_key") apiKey: String = BuildConfig.API_KEY,
         @Query("page") page: Int,
     ): MovieList
 
+    // Popular Movie Api Call==================================================================
     @GET(ApiEndPoints.POPULAR_MOVIES)
     suspend fun getPopularMovies(
         @Query("api_key") apiKey: String = BuildConfig.API_KEY,
         @Query("page") page: Int,
     ): MovieList
 
+    // Search Movie Api Call==================================================================
     @GET(ApiEndPoints.SEARCH_MOVIES)
-    fun searchMovies(
+    suspend fun searchMovies(
         @Query("api_key") apiKey: String = BuildConfig.API_KEY,
         @Query("query") query: String,
         @Query("page") page: Int
     ) : MovieList
 
+    // Movie Details Api Call==================================================================
     @GET(ApiEndPoints.MOVIE_DETAILS)
-    fun getMovieDetails(
+    suspend fun getMovieDetails(
+        @Path("movie_id") movieId: Int,
         @Query("api_key") apiKey: String = BuildConfig.API_KEY,
-        @Path("movie_id") movieId: Int
-    ) : MovieDetails
+    ): MovieDetails
 
 }

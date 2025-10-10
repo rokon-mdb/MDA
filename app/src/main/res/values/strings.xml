@@ -14,8 +14,12 @@
     <string name="search_movie">Search Movie</string>
     <string name="search">Search Movie</string>
     <string name="not_found">Not Found</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="movie_backdrop">Movie backdrop</string>
+
+    <string name="movieId">MovieID</string>
+    <string name="movie_not_found">Movie Not found</string>
+    <string name="click_here"><u>click here</u></string>
+    <string name="to_visite_movie_website">To Visite Movie Website</string>
+    <string name="rating">Rating</string>
 
 </resources>

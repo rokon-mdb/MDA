@@ -5,14 +5,18 @@
     android:layout_height="match_parent"
     tools:context=".view.MovieDetailsFragment">
 
-    <include layout="@layout/movie_details"/>
+    <!--  movie details main ui page -->
+    <include
+        android:id="@+id/details_layout"
+        layout="@layout/movie_details"/>
 
+    <!--   Loading UI  -->
     <FrameLayout
         android:id="@+id/progressBar"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/transparent_black"
-        android:visibility="gone">
+        android:visibility="visible">
 
         <ProgressBar
             android:layout_width="wrap_content"
