@@ -15,15 +15,14 @@ appcompat = "1.7.1"
 kotlinxCoroutinesAndroid = "1.10.2"
 lifecycleKtx = "2.9.4"
 lottie = "6.6.10"
-navigation = "2.5.3"
+navigation = "2.9.5"
 material = "1.13.0"
 activity = "1.11.0"
 constraintlayout = "2.2.1"
 moshiKotlin = "1.15.0"
 okhttp = "5.1.0"
 retrofit = "3.0.0"
-roomRuntime = "2.8.1"
-roomKtx = "2.8.1"
+roomVersion = "2.8.2"
 sdpAndroid = "1.1.1"
 symbolProcessingApi = "2.2.10-2.0.2"
 
@@ -31,9 +30,9 @@ symbolProcessingApi = "2.2.10-2.0.2"
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycleKtx" }
 androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleKtx" }
-androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomRuntime" }
-androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomKtx" }
-androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomRuntime" }
+androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomVersion" }
+androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomVersion" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomVersion" }
 compose = { module = "com.github.bumptech.glide:compose", version.ref = "compose" }
 converter-moshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "retrofit" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
