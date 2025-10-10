@@ -160,6 +160,7 @@ class HomeFragment : Fragment() {
         binding.popularCategory.categoryName.text = resources.getString(R.string.popular)
         binding.favoriteCategory.categoryName.text = resources.getString(R.string.favorite)
         binding.topRatedCategory.categoryName.text = resources.getString(R.string.top_rated)
+        binding.upcomingCategory.categoryName.text = resources.getString(R.string.upcoming)
 
         binding.progressBar.visibility = View.VISIBLE
     }

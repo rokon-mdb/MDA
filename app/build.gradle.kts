@@ -9,6 +9,14 @@ plugins {
 }
 
 android {
+    signingConfigs {
+        create("release") {
+            storeFile = file("D:\\MdbTechBD\\MovieDescoveryApp\\sign_keys\\mda_jks")
+            storePassword = "a2zallmine"
+            keyPassword = "a2zallmine"
+            keyAlias = "key0"
+        }
+    }
     namespace = "app.movie_discovery_app"
     compileSdk = 36
 
@@ -32,6 +40,15 @@ android {
 
     buildTypes {
         release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
+            isDebuggable = true
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
