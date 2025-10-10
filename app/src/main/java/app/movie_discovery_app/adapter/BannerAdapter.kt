@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import app.movie_discovery_app.R
 import app.movie_discovery_app.data.model.BannerItem
 import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.databinding.ItemBannerBinding
@@ -21,6 +22,8 @@ class BannerAdapter(
             // Load image using Glide, Coil, or Picasso
             Glide.with(itemView.context)
                 .load(ApiEndPoints.IMAGE_BASE_URL + item.imageUrl)
+                .placeholder(R.drawable.poster_placeholder)
+                .error(R.drawable.poster_placeholder)
                 .into(itemViewBinding.bannerImage)
 
             itemViewBinding.bannerTitle.text = item.title

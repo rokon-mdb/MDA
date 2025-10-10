@@ -161,6 +161,8 @@ class MovieDetailsFragment : Fragment(), View.OnClickListener {
 
             Glide.with(requireContext())
                 .load(ApiEndPoints.IMAGE_BASE_URL + movieDetails.backdrop_path)
+                .placeholder(R.drawable.poster_placeholder)
+                .error(R.drawable.poster_placeholder)
                 .into(backdropImage)
 
             websiteUrl = movieDetails.homepage

@@ -26,6 +26,8 @@ class FavoriteMoviesAdapter(
 
             Glide.with(itemView.context)
                 .load(ApiEndPoints.IMAGE_BASE_URL + item.poster_path)
+                .placeholder(R.drawable.poster_placeholder)
+                .error(R.drawable.poster_placeholder)
                 .into(itemViewBinding.movieImage)
 
             itemViewBinding.movieTitle.text = item.title

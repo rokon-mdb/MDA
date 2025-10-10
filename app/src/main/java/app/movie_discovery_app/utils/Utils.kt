@@ -6,6 +6,7 @@ import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.Toast
 import app.movie_discovery_app.R
+import java.util.Locale
 import kotlin.math.floor
 
 object Utils {
@@ -35,5 +36,16 @@ object Utils {
     // Show toast===================================
     fun showShortToast(context: Context, message: String){
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+    }
+
+    fun getCountryName(countryCode: String): String {
+        return try {
+            val locale = Locale.Builder()
+                .setRegion(countryCode.uppercase())
+                .build()
+            locale.displayCountry
+        } catch (e: Exception) {
+            countryCode // Return original code if not found
+        }
     }
 }

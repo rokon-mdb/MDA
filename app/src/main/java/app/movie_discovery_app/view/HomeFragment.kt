@@ -194,7 +194,10 @@ class HomeFragment : Fragment() {
                             trendingPage += 1
                             if (trendingPage <= trendingTotalPage)
                                 apiViewModel.getTrendingMovies(trendingPage)
-                            Log.d("habibi_tag", "Loading more data, page: $trendingPage")
+                            Log.d(
+                                "pagination_tag",
+                                "Loading more data, trending page: $trendingPage"
+                            )
                         }
                     }
                 }
@@ -225,7 +228,7 @@ class HomeFragment : Fragment() {
                             popularPage += 1
                             if (popularPage <= popularTotalPage)
                                 apiViewModel.getTrendingMovies(popularPage)
-                            Log.d("habibi_tag", "Loading more data, page: $popularPage")
+                            Log.d("pagination_tag", "Loading more data, popular page: $popularPage")
                         }
                     }
                 }
@@ -354,18 +357,53 @@ class HomeFragment : Fragment() {
 
 
     private fun updateMovies() {
-        if (trendingItems.isEmpty()) {
-            binding.trendingCategory.noItemFound.visibility = View.VISIBLE
-            binding.trendingCategory.rvCategoryMovie.visibility = View.GONE
-        } else {
-            binding.trendingCategory.noItemFound.visibility = View.GONE
-            binding.trendingCategory.rvCategoryMovie.visibility = View.VISIBLE
-        }
+        checkEmptyList()
         trendingAdapter.submitList(trendingItems)
-//        favoriteAdapter.submitList(favoriteItems)
         tvAdapter.submitList(tvItems)
 
         binding.progressBar.visibility = View.GONE
+    }
+
+    private fun checkEmptyList() {
+        binding.trendingCategory.apply {
+            if (trendingItems.isEmpty()) {
+                noItemFound.visibility = View.VISIBLE
+                rvCategoryMovie.visibility = View.GONE
+            } else {
+                noItemFound.visibility = View.GONE
+                rvCategoryMovie.visibility = View.VISIBLE
+            }
+        }
+
+        binding.popularCategory.apply {
+            if (popularItems.isEmpty()) {
+                noItemFound.visibility = View.VISIBLE
+                rvCategoryMovie.visibility = View.GONE
+            } else {
+                noItemFound.visibility = View.GONE
+                rvCategoryMovie.visibility = View.VISIBLE
+            }
+        }
+
+        binding.favoriteCategory.apply {
+            if (favoriteItems.isEmpty()) {
+                noItemFound.visibility = View.VISIBLE
+                rvCategoryMovie.visibility = View.GONE
+            } else {
+                noItemFound.visibility = View.GONE
+                rvCategoryMovie.visibility = View.VISIBLE
+            }
+        }
+
+        binding.tvCategory.apply {
+            if (tvItems.isEmpty()) {
+                noItemFound.visibility = View.VISIBLE
+                rvCategoryMovie.visibility = View.GONE
+            } else {
+                noItemFound.visibility = View.GONE
+                rvCategoryMovie.visibility = View.VISIBLE
+            }
+        }
     }
 
     private fun updatePopularMovies() {

@@ -41,9 +41,8 @@
 
         </FrameLayout>
 
-
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/searchLayout"
+            android:id="@+id/searchTextInputLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/_12sdp"
@@ -63,74 +62,47 @@
                 android:hint="@string/search"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
-                android:maxLines="1" />
+                android:maxLines="1"
+                android:textColor="@color/black" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Filter Chips -->
-        <!--<com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroup"
-            android:layout_width="match_parent"
+        <!-- Search Result Title -->
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_12sdp"
-            android:layout_marginTop="12dp"
-            app:selectionRequired="false"
-            app:singleSelection="false">
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipAll"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="All"
-                app:checkedIcon="@null"
-                app:chipBackgroundColor="@color/chip_selector" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipPopular"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Popular"
-                app:checkedIcon="@null"
-                app:chipBackgroundColor="@color/chip_selector" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipRecent"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Recent"
-                app:checkedIcon="@null"
-                app:chipBackgroundColor="@color/chip_selector" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipFilter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Filter"
-                app:checkedIcon="@null"
-                app:chipBackgroundColor="@color/chip_selector"
-                app:chipIcon="@drawable/ic_arrow_back" />
-
-        </com.google.android.material.chip.ChipGroup>-->
+            android:layout_gravity="start"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:text="@string/search_result"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_15ssp"
+            android:textStyle="bold" />
 
         <!-- Search Result List -->
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSearchMovieList"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginHorizontal="@dimen/_6sdp"
             android:layout_marginTop="@dimen/_12sdp"
             android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/_100sdp"
+            android:clipToPadding="false"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_search_movie" />
 
     </LinearLayout>
 
     <!--  Not Found-->
     <TextView
+        android:id="@+id/tvNotFound"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:id="@+id/tvNotFound"
         android:layout_gravity="center"
-        android:visibility="gone"
-        android:text="@string/no_item_found"/>
+        android:textSize="@dimen/_13ssp"
+        android:text="@string/no_item_found"
+        android:visibility="gone" />
 
     <!-- Loading State -->
     <ProgressBar

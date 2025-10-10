@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="@dimen/_120sdp"
     android:layout_marginHorizontal="@dimen/_6sdp"
-    android:layout_marginVertical="@dimen/_2sdp"
+    android:layout_marginVertical="@dimen/_3sdp"
     app:cardCornerRadius="@dimen/_6sdp"
     app:cardElevation="@dimen/_1sdp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/white">
 
         <ImageView
             android:id="@+id/movieImage"
@@ -30,29 +32,79 @@
             android:layout_marginTop="@dimen/_14sdp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="@string/app_name"
-            android:textColor="@android:color/white"
+            android:textColor="@color/black"
             android:textSize="@dimen/_12ssp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/movieImage"
-            app:layout_constraintTop_toTopOf="parent" />
-        <!-- Title -->
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/title" />
+
+        <!-- original title -->
         <TextView
-            android:id="@+id/movieRating"
+            android:id="@+id/originalTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_6sdp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="@string/app_name"
-            android:textColor="@android:color/white"
+            android:textColor="@color/black"
             android:textSize="@dimen/_11ssp"
-            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@id/movieTitle"
-            app:layout_constraintTop_toBottomOf="@id/movieTitle" />
+            app:layout_constraintTop_toBottomOf="@id/movieTitle"
+            tools:text="@string/title" />
+
+        <LinearLayout
+            android:id="@+id/layout_language"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/movieTitle"
+            app:layout_constraintTop_toBottomOf="@id/originalTitle">
+
+            <!-- Language -->
+            <TextView
+                android:id="@+id/language"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_12ssp"
+                tools:text="@string/en" />
+
+            <!-- Rating -->
+            <TextView
+                android:id="@+id/movieRating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11ssp"
+                android:textStyle="bold"
+                tools:text="@string/rating" />
+
+        </LinearLayout>
+
+        <!-- Release -->
+        <TextView
+            android:id="@+id/releaseDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/movieTitle"
+            app:layout_constraintTop_toBottomOf="@id/layout_language"
+            tools:text="@string/releasedata" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </androidx.cardview.widget.CardView>

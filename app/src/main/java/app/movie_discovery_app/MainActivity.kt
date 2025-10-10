@@ -8,17 +8,20 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
+import app.movie_discovery_app.connectivity.NetworkConnection
 import app.movie_discovery_app.databinding.ActivityMainBinding
 import app.movie_discovery_app.viewmodel.ApiViewModel
 import app.movie_discovery_app.viewmodel.LocalViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class MainActivity : AppCompatActivity(), View.OnClickListener {
+class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     private val apiViewModel: ApiViewModel by viewModels()
-    private val localViewModel: LocalViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,16 +35,30 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
             insets
         }
 
-        // call the home page api for early loading================================
-        // Trending Movie Api Call
-        apiViewModel.getTrendingMovies(1)
-        // Popular Movie Api Call
-        apiViewModel.getPopularMovies(1)
+        apiCall()
     }
 
-    override fun onClick(v: View?) {
-        when(v){
-            else -> {}
+    private fun apiCall() {
+        // call the home page api for early loading================================
+
+        var count = 0
+        var delayTime = 0L
+        lifecycleScope.launch {
+            // Trending Movie Api Call
+            while (true) {
+                count += 1
+                if (NetworkConnection.isInternetAvailable()) {
+                    apiViewModel.getTrendingMovies(1)
+                    // Popular Movie Api Call
+                    apiViewModel.getPopularMovies(1)
+
+                    break
+                }
+                if (count >= 15) count = 15
+                delayTime = (2000 * count).toLong()
+                delay(delayTime)
+            }
         }
     }
+
 }

@@ -3,9 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="8dp">
+    android:layout_marginBottom="@dimen/_6sdp"
+    app:cardElevation="@dimen/_5sdp">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -15,8 +14,8 @@
             android:id="@+id/bannerImage"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:contentDescription="@string/banner_image" />
+            android:contentDescription="@string/banner_image"
+            android:scaleType="centerCrop" />
 
         <!-- Gradient Overlay -->
         <View
@@ -31,12 +30,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:layout_margin="16dp"
-            android:textColor="@android:color/white"
-            android:textSize="18sp"
-            android:textStyle="bold"
+            android:layout_margin="@dimen/_12sdp"
+            android:ellipsize="end"
             android:maxLines="2"
-            android:ellipsize="end" />
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/_13ssp"
+            android:textStyle="bold" />
 
         <!-- Indicator Dots -->
         <LinearLayout
@@ -45,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:layout_centerHorizontal="true"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="@dimen/_7sdp"
             android:orientation="horizontal" />
 
     </RelativeLayout>
