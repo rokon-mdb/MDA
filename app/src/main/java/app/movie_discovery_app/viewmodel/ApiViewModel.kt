@@ -135,7 +135,7 @@ class ApiViewModel @Inject constructor(
     // Upcoming Movie Api Call==================================================================
     fun getUpcomingMovies(page: Int) = viewModelScope.launch(Dispatchers.IO) {
         try {
-            when (val resource = repository.getTopRatedMovies(page)) {
+            when (val resource = repository.getUpcomingMovies(page)) {
 
                 is Resource.Error -> {
                     _errorMsg.value = resource.message

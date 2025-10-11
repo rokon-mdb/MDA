@@ -15,6 +15,7 @@ import app.movie_discovery_app.databinding.ItemMovieBinding
 import app.movie_discovery_app.databinding.ItemSearchMovieBinding
 import app.movie_discovery_app.utils.Utils
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 
 class SearchMoviesAdapter(
     private val onMovieClick: (Movie) -> Unit = {}
@@ -29,6 +30,7 @@ class SearchMoviesAdapter(
 
             Glide.with(itemView.context)
                 .load(ApiEndPoints.IMAGE_BASE_URL + item.poster_path)
+                .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
                 .placeholder(R.drawable.poster_placeholder)
                 .error(R.drawable.poster_placeholder)
                 .into(itemViewBinding.movieImage)

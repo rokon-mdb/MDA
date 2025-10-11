@@ -8,9 +8,11 @@ import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import androidx.fragment.app.DialogFragment
+import app.movie_discovery_app.R
 import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.databinding.DialogFullScreenImageBinding
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 
 class FullScreenImageDialog : DialogFragment() {
 
@@ -52,6 +54,9 @@ class FullScreenImageDialog : DialogFragment() {
         // Load image
         Glide.with(this)
             .load(ApiEndPoints.IMAGE_BASE_URL + imageUrl)
+            .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
+            .placeholder(R.drawable.poster_placeholder)
+            .error(R.drawable.poster_placeholder)
             .into(binding.fullscreenImage)
 
         binding.btnClose.setOnClickListener {

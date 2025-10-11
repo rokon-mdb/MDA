@@ -59,7 +59,7 @@ class ApiRepository @Inject constructor(
     // Get Upcoming movies from api========================
     suspend fun getUpcomingMovies(page: Int): Resource<MovieList> {
         return try {
-            val response = api.getUpcomingMovie(page = page)
+            val response = api.getUpcomingMovies(page = page)
             Resource.Success(response)
         } catch (e: Exception) {
             Log.e("trending_tag", "getUpcomingMovies: Error: ${e.message}")

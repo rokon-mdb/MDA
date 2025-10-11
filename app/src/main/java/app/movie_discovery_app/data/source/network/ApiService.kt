@@ -31,9 +31,9 @@ interface ApiService {
         @Query("page") page: Int,
     ): MovieList
 
-    // Upcoming Movie Api Call==================================================================
+    // TrendingTv Api Call==================================================================
     @GET(ApiEndPoints.UPCOMING_MOVIES)
-    suspend fun getUpcomingMovie(
+    suspend fun getUpcomingMovies(
         @Query("api_key") apiKey: String = BuildConfig.API_KEY,
         @Query("page") page: Int,
     ): MovieList

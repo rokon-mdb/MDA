@@ -9,6 +9,7 @@ import app.movie_discovery_app.data.model.BannerItem
 import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.databinding.ItemBannerBinding
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 
 class BannerAdapter(
     private val onBannerClick: (BannerItem) -> Unit = {}
@@ -22,6 +23,7 @@ class BannerAdapter(
             // Load image using Glide, Coil, or Picasso
             Glide.with(itemView.context)
                 .load(ApiEndPoints.IMAGE_BASE_URL + item.imageUrl)
+                .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
                 .placeholder(R.drawable.poster_placeholder)
                 .error(R.drawable.poster_placeholder)
                 .into(itemViewBinding.bannerImage)

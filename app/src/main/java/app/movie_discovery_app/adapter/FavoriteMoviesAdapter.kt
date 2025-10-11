@@ -14,6 +14,7 @@ import app.movie_discovery_app.data.model.MovieEntity
 import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.databinding.ItemMovieBinding
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 
 class FavoriteMoviesAdapter(
     private val onMovieClick: (MovieEntity) -> Unit = {}
@@ -26,6 +27,7 @@ class FavoriteMoviesAdapter(
 
             Glide.with(itemView.context)
                 .load(ApiEndPoints.IMAGE_BASE_URL + item.poster_path)
+                .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
                 .placeholder(R.drawable.poster_placeholder)
                 .error(R.drawable.poster_placeholder)
                 .into(itemViewBinding.movieImage)

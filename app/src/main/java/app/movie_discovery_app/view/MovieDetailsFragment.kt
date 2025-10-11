@@ -31,6 +31,7 @@ import app.movie_discovery_app.MainActivity
 import app.movie_discovery_app.data.model.MovieEntity
 import app.movie_discovery_app.utils.Utils
 import app.movie_discovery_app.viewmodel.LocalViewModel
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 
 @AndroidEntryPoint
 class MovieDetailsFragment : Fragment(), View.OnClickListener {
@@ -176,6 +177,7 @@ class MovieDetailsFragment : Fragment(), View.OnClickListener {
 
             Glide.with(requireContext())
                 .load(ApiEndPoints.IMAGE_BASE_URL + movieDetails.backdrop_path)
+                .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
                 .placeholder(R.drawable.poster_placeholder)
                 .error(R.drawable.poster_placeholder)
                 .into(backdropImage)

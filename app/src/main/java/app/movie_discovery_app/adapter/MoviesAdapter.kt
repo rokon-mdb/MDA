@@ -13,6 +13,7 @@ import app.movie_discovery_app.data.model.Movie
 import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.databinding.ItemMovieBinding
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 
 class MoviesAdapter(
     private val onMovieClick: (Movie) -> Unit = {}
@@ -25,6 +26,9 @@ class MoviesAdapter(
 
             Glide.with(itemView.context)
                 .load(ApiEndPoints.IMAGE_BASE_URL + item.poster_path)
+                .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
+                .placeholder(R.drawable.poster_placeholder)
+                .error(R.drawable.poster_placeholder)
                 .into(itemViewBinding.movieImage)
 
             itemViewBinding.movieTitle.text = item.title

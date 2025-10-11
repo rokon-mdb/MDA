@@ -15,6 +15,7 @@ import app.movie_discovery_app.data.source.network.ApiEndPoints
 import app.movie_discovery_app.databinding.ItemMovieBinding
 import app.movie_discovery_app.databinding.ItemMovieImagesBinding
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 
 class MoviesImagesAdapter(
     private val onMovieImageClick: (imageUrl: String) -> Unit = {}
@@ -28,6 +29,9 @@ class MoviesImagesAdapter(
 
             Glide.with(itemView.context)
                 .load(ApiEndPoints.IMAGE_BASE_URL + item.file_path)
+                .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
+                .placeholder(R.drawable.poster_placeholder)
+                .error(R.drawable.poster_placeholder)
                 .into(itemViewBinding.movieImage)
 
             val temp = "Rating: ${String.format("%.1f", item.vote_average)}/10"
