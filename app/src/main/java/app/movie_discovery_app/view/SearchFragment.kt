@@ -106,7 +106,6 @@ class SearchFragment : Fragment() {
         _binding = null
     }
 
-
     // set search query ======================================
     private fun setSearchQuery() {
 
